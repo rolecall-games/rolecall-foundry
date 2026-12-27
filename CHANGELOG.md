@@ -2,7 +2,7 @@
 
 All notable changes to the RoleCall Sync module for Foundry VTT.
 
-## Unreleased
+## v0.2.0
 
 - A scene set in an establishment (a tavern, shop, temple, guildhall or
   stronghold in RoleCall) says which at the top of its **GM Notes** page. It is
