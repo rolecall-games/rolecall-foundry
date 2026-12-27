@@ -14,7 +14,8 @@ export const SETTINGS = {
 // and the server says "what still works" — a RoleCall deploy no longer strands
 // installed modules that haven't updated.
 // See rolecall-meta/contracts/foundry-scenes.md — four things move together.
-export const EXPECTED_SYNC_VERSION = 3;
+// 4 (2026-12): a scene's location says what kind of establishment it is.
+export const EXPECTED_SYNC_VERSION = 4;
 
 // The device-code activation handshake's own version canary — independent of
 // the scenes feed's sync_version. See rolecall-meta/contracts/plugin-connect.md.

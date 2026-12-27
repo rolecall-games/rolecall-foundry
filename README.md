@@ -63,6 +63,9 @@ read-aloud, raise **that entry** to Observer — the secrets do not go with it:
 | Overview, Read-aloud | Your players, once you raise the entry to Observer |
 | GM Notes, and every NPC / Encounter / Loot / Item page | You only, always |
 
+A scene set in a tavern, shop, temple, guildhall or stronghold says so at the top of its GM Notes
+page, which stays with you.
+
 The per-page permissions are set on every sync, so this holds for entries synced before you
 changed anything. Lore entries are GM-only throughout — campaign lore is not assumed to be
 player-safe, so nothing in them is exposed by raising the entry.

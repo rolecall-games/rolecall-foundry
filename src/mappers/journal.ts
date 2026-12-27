@@ -92,6 +92,16 @@ function magicItemPage(item: MagicItemPayload): UnsortedPage {
   );
 }
 
+// What kind of establishment a scene's place is, in words. RoleCall's list can
+// grow without a version bump, so a word this build has no label for is shown
+// as it came (i18n.localize hands a missing key back unchanged).
+function establishmentLabel(type: string | null | undefined): string | null {
+  if (!type) return null;
+  const key = `rolecall-sync.Establishment.${type}`;
+  const label = game.i18n.localize(key);
+  return label === key ? type : label;
+}
+
 // Overview and read-aloud are the two pages meant for the table; everything
 // after them is prep the players must not read. Nothing here relies on the
 // entry staying GM-only, because it will not stay GM-only — showing read-aloud
@@ -114,12 +124,15 @@ function buildPages(scene: ScenePayload): PageData[] {
       OWNERSHIP.OBSERVER,
     ));
   }
-  if (scene.gm_notes) {
-    push(textPage(
-      game.i18n.localize("rolecall-sync.Page.GmNotes"),
-      `<p>${esc(scene.gm_notes)}</p>`,
-      OWNERSHIP.NONE,
-    ));
+  // The establishment goes with the GM's notes, not on the Overview: RoleCall
+  // shows it to the GM alone, and the Overview is a page the table may read.
+  const gmOnly =
+    metaRow(
+      "rolecall-sync.Field.Establishment",
+      establishmentLabel(scene.location?.establishment_type),
+    ) + (scene.gm_notes ? `<p>${esc(scene.gm_notes)}</p>` : "");
+  if (gmOnly) {
+    push(textPage(game.i18n.localize("rolecall-sync.Page.GmNotes"), gmOnly, OWNERSHIP.NONE));
   }
 
   scene.npcs.forEach((npc) => push(npcPage(npc)));

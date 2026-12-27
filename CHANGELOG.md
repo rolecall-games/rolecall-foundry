@@ -2,6 +2,13 @@
 
 All notable changes to the RoleCall Sync module for Foundry VTT.
 
+## Unreleased
+
+- A scene set in an establishment (a tavern, shop, temple, guildhall or
+  stronghold in RoleCall) says which at the top of its **GM Notes** page. It is
+  GM-only, like the rest of that page. Needs a RoleCall that sends
+  `sync_version` 4; against an older one nothing changes.
+
 ## [0.1.0] — unreleased
 
 First release.

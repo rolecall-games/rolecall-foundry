@@ -69,6 +69,7 @@
 
   "rolecall-sync.Field.Location": "Location",
   "rolecall-sync.Field.Chapter": "Chapter",
+  "rolecall-sync.Field.Establishment": "Establishment",
   "rolecall-sync.Field.Race": "Race",
   "rolecall-sync.Field.Archetype": "Archetype",
   "rolecall-sync.Field.Attitude": "Attitude",
@@ -86,6 +87,12 @@
 
   "rolecall-sync.Value.Required": "Required",
   "rolecall-sync.Value.None": "None",
+
+  "rolecall-sync.Establishment.tavern": "Tavern",
+  "rolecall-sync.Establishment.shop": "Shop",
+  "rolecall-sync.Establishment.temple": "Temple",
+  "rolecall-sync.Establishment.guildhall": "Guildhall",
+  "rolecall-sync.Establishment.stronghold": "Stronghold",
 
   "rolecall-sync.Empty.Details": "No details.",
   "rolecall-sync.Empty.Scene": "Empty scene.",

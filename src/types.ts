@@ -1,5 +1,6 @@
-// Mirrors the JSON contract served by RoleCall's
-// GET /api/v1/foundry/scenes (see app/views/foundry/scenes/index.json.jbuilder).
+// Mirrors the JSON contract served by RoleCall's GET /api/v1/foundry/scenes
+// (rolecall-meta contracts/foundry-scenes.md; the producer is rolecall-ex's
+// `RoleCallWeb.Api.FoundryScenesJSON`).
 
 export interface NpcPayload {
   id: string;
@@ -38,6 +39,18 @@ export interface MagicItemPayload {
   notes: string | null;
 }
 
+// The place a scene is set in. `establishment_type` is what kind of
+// establishment it is — "tavern", "shop", "temple", "guildhall", "stronghold" —
+// or null for a plain place. Added in sync_version 4, and optional on the wire
+// so this build still parses a v3 server's response. RoleCall's list can grow
+// without a bump, so it is a string here, never a closed union.
+export interface LocationPayload {
+  id: string;
+  name: string;
+  description: string | null;
+  establishment_type?: string | null;
+}
+
 export interface ScenePayload {
   id: string;
   name: string;
@@ -45,7 +58,7 @@ export interface ScenePayload {
   read_aloud: string | null;
   gm_notes: string | null;
   chapter: { id: string; title: string } | null;
-  location: { id: string; name: string; description: string | null } | null;
+  location: LocationPayload | null;
   npcs: NpcPayload[];
   encounters: EncounterPayload[];
   loot_caches: LootCachePayload[];
@@ -53,7 +66,10 @@ export interface ScenePayload {
 }
 
 // Campaign-level, not per-scene: lore belongs to the world rather than to any
-// one night. Added in sync_version 3.
+// one night. Added in sync_version 3. DEPRECATED: always `[]` since 2026-10
+// (a campaign's lore became GM notes under `GM/Lore/` in Campaign Notes —
+// rolecall-meta contracts/foundry-scenes.md). Still sent at sync_version 4:
+// taking it out breaks a v2 or v3 reader, so it waits for min_sync_version.
 export interface LoreNotePayload {
   id: string;
   title: string;
